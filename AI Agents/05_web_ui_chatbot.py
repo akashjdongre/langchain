@@ -21,9 +21,7 @@ tools = [search]
 # store memory in session state
 if "memory" not in st.session_state:
     st.session_state.memory = InMemorySaver()
-
-# store messages in session state
-if "message" not in st.session_state:
+    # store messages in session state
     st.session_state.message = []
 
 agent = create_agent(
