@@ -1,0 +1,47 @@
+
+kind: source
+name: my-mysql-source
+type: mysql
+host: 127.0.0.1
+port: 3306
+database: employee
+user: root
+password: root
+
+---
+kind: tool
+name: search-employees-by-name-email
+type: mysql-sql
+source: my-mysql-source
+description: Search for Employee based on name and email.
+parameters:
+  - name: location
+    type: string
+    description: The location of the hotel.
+statement: |
+  SELECT id, name, location, price_tier
+  FROM hotels
+  WHERE location LIKE CONCAT('%', ?, '%');
+
+---
+kind: tool
+name: book-hotel
+type: mysql-sql
+source: my-mysql-source
+description: Book a hotel by its ID if it is available.
+parameters:
+  - name: hotel_id
+    type: integer
+    description: The ID of the hotel to book.
+statement: |
+  UPDATE hotels
+  SET booked = TRUE
+  WHERE id = ?
+    AND booked = FALSE;
+
+---
+kind: toolset
+name: hotel_toolset
+tools:
+  - search-hotels-by-location
+  - book-hotel

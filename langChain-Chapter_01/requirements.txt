@@ -1,3 +1,5 @@
 langchain               # install the LangChain package:
 langchain-anthropic     # install the LangChain package with Anthropic support
 streamlit               # install the Streamlit package for building web apps
+mcp-toolbox             # install the MCP Toolbox package for additional tools and utilities
+toolbox-langchain       # install the Toolbox LangChain package for enhanced functionality
