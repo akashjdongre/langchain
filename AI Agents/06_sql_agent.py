@@ -2,6 +2,7 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+import streamlit as st
 from langchain_community.utilities import SQLDatabase
 from langchain_community.agent_toolkits import SQLDatabaseToolkit
 from langchain_anthropic import ChatAnthropic
@@ -16,7 +17,7 @@ db = SQLDatabase.from_uri(
 llm = ChatAnthropic(model="claude-sonnet-4-6",temperature=0)
 toolkit = SQLDatabaseToolkit(db=db,llm=llm)
 tools = toolkit.get_tools()
-memory = InMemorySaver()
+
 system_prompt = """You are a helpful assistant that translates natural language to SQL queries and executes them on the database.
                     You can also answer questions based on the database content.
                     TASK RULES:
@@ -32,18 +33,39 @@ system_prompt = """You are a helpful assistant that translates natural language 
                     DELETE:DELETE FROM `employee`.`employees` WHERE ...
                     """
 
-agent = create_agent(
-    model=llm,
-    tools=tools,
-    checkpointer=memory,
-    system_prompt=system_prompt
-)
+@st.cache_resource
+def get_agent():
+    agent = create_agent(
+        model=llm,
+        tools=tools,
+        checkpointer=InMemorySaver(),
+        system_prompt=system_prompt
+    )
+    return agent
+agent = get_agent()
 
+st.subheader("LangChain Agent For SQL Search")
+query = st.chat_input("Enter your query here:")
 
-while True:
-    query = input("User : ")
-    response = agent.invoke(
-        {"messages":[{"role":"user","content":query}]},
-        {"configurable":{"thread_id":"1"}}
-        )
-    print(f"AI : {response['messages'][-1].content}")
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+for message in st.session_state.messages:
+    st.chat_message(message["role"]).markdown(message["content"])
+
+if query:
+    st.chat_message("user").markdown(query)
+
+    st.session_state.messages.append({"role": "user", "content": query})
+
+    with st.chat_message("ai"):
+        with st.spinner("Generating response..."):
+
+            response = agent.invoke(
+                {"messages": [{"role": "user", "content": query}]},
+                {"configurable": {"thread_id": "1"}}
+            )
+            result = response['messages'][-1].content
+
+            st.session_state.messages.append({"role": "ai", "content": result})
+            st.markdown(result)
