@@ -1,0 +1,5 @@
+langchain-docling
+docling-slim[format-pdf-docling]
+docling[rapidocr]
+torch
+torchvision
