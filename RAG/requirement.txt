@@ -3,3 +3,6 @@ docling-slim[format-pdf-docling]
 docling[rapidocr]
 torch
 torchvision
+unstructured
+unstructured[pdf]
+langchain_unstructured
