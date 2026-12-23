@@ -23,8 +23,8 @@ converter = DocumentConverter(
 
 
 FILE_PATH = "resources/BOOKING_PASS_386951_MFD202632SFD5CF4440.pdf"
-FILE_PATH = "resources/sample_text.txt"
-FILE_PATH = "resources/safari_bookings.csv"
+# FILE_PATH = "resources/sample_text.txt"
+# FILE_PATH = "resources/safari_bookings.csv"
 
 # Load PDF using configured converter
 loader = DoclingLoader(

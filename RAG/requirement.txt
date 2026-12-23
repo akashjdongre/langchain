@@ -4,5 +4,10 @@ docling[rapidocr]
 torch
 torchvision
 unstructured
-unstructured[pdf]
+langchain_readanydoc
+
 langchain_unstructured
+langchain-unstructured[local]
+langchain_text_splitters
+langchain-google-genai
+langchain-chroma
