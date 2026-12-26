@@ -3,7 +3,6 @@ load_dotenv()
 from langchain_readanydoc import ReadAnyDocLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter 
 from langchain_chroma import Chroma
-
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-2-preview") #,output_dimensionality=768)
@@ -25,10 +24,13 @@ vector_store = Chroma(
 #---- Save documents and their embeddings to the vector store ----#
 vector_store.add_documents(
     documents=txt_chunks,
-    ids=[f"sample-text-{i}" for i in range(len(txt_chunks))], # assigning unique IDs to each chunk
+    ids=[f"sample-text-{i}" for i in range(len(txt_chunks))], # assigning unique IDs to each chunk 
 )
 
-similar_docs = vector_store.similarity_search("The craft bazaar",k=3)
+similar_docs = vector_store.similarity_search("PHUENTSHOLING",k=3)
 
-print(f"Similar Docs: {similar_docs}")
+for i, doc in enumerate(similar_docs):
+    print(f"Similar Doc {i+1} : {doc.page_content}")
+    print("-"*50)
+# print(f"Similar Docs: {similar_docs}")
 
