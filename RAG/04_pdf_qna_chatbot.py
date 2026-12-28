@@ -8,6 +8,7 @@ from langchain_chroma import Chroma
 from langchain_anthropic import ChatAnthropic
 
 pdf_loader = ReadAnyDocLoader(file_path="resources/7 NIGHT 8 DAYS BHUTAN WITH PHOBJIKHA AKASH SIR.pdf")
+
 loaded_pdf_txt = pdf_loader.load()
 # print(f"Total documents loaded: {len(pdf_loader.load())}")
 
@@ -28,7 +29,7 @@ vector_store.add_documents(
     ids=[f"sample-text-{i}" for i in range(len(pdf_txt_chunks))], # assigning unique IDs to each chunk 
 )
 
-user_query = "Explain the 1st day of the itinerary in detail."
+user_query = "How many safari bookings are there in the document?"
 similar_docs = vector_store.similarity_search(user_query,k=3)
 # print(len(similar_docs))
 # print(f"Similar Docs: {similar_docs[0]}")
