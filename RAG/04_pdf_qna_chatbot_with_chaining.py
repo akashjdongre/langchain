@@ -37,7 +37,6 @@ If you don't know the answer, say "I don't know" and do not make up an answer.""
 
 llm = ChatAnthropic(model="claude-sonnet-4-6",temperature=0)
 
-@chain
 def generate_context_string(user_query: str):
     similar_docs = vector_store.similarity_search(user_query)
     context_string_text = ""
@@ -50,12 +49,12 @@ def generate_context_string(user_query: str):
 
 #---- LangChain Runnable Composition ------#
 rag_chaining = (
-    generate_context_string
+    RunnableLambda(generate_context_string)
     | prompt
     | llm
 )
 
-response = rag_chaining.invoke("Expalin Park timing in the booking pass document.")
+response = rag_chaining.invoke("Expalin Park timing for month of December.")
 
 print(f"Answer: {response.content}")
 
